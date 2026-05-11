@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>情绪智力测试 EQ Test</title>
+<style>
+:root{--p:#5b6af0;--pl:#eef0ff;--bg:#f5f6fa;--card:#fff;--text:#2d2d3a;--muted:#8a8a9a;--border:#e4e6f0;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"PingFang SC","Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+header{background:linear-gradient(135deg,#5b6af0,#8b5cf6);color:#fff;text-align:center;padding:48px 24px 36px}
+header .badge{display:inline-block;background:rgba(255,255,255,.2);border-radius:20px;padding:4px 14px;font-size:12px;letter-spacing:1px;margin-bottom:14px}
+header h1{font-size:2rem;font-weight:700;margin-bottom:10px}
+header p{font-size:.95rem;opacity:.85;max-width:520px;margin:0 auto}
+.dim-bar{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;padding:20px 24px;background:#fff;border-bottom:1px solid var(--border)}
+.dim-pill{display:flex;align-items:center;gap:6px;padding:6px 14px;border-radius:20px;font-size:13px;font-weight:500}
+.dim-pill .dot{width:8px;height:8px;border-radius:50%}
+.d1{background:#eef0ff;color:#5b6af0}.d1 .dot{background:#5b6af0}
+.d2{background:#fef3e2;color:#d97706}.d2 .dot{background:#f0a84b}
+.d3{background:#ecfdf5;color:#059669}.d3 .dot{background:#4caf7d}
+.d4{background:#fdf2f8;color:#9333ea}.d4 .dot{background:#c084fc}
+.pw{max-width:720px;margin:28px auto 0;padding:0 24px}
+.pi{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:8px}
+.pb{height:6px;background:var(--border);border-radius:3px;overflow:hidden}
+.pf{height:100%;background:linear-gradient(90deg,#5b6af0,#8b5cf6);border-radius:3px;transition:width .4s}
+.qc{max-width:720px;margin:24px auto 40px;padding:0 24px}
+.qcard{background:var(--card);border-radius:var(--r);padding:32px;box-shadow:0 2px 16px rgba(0,0,0,.06);animation:fi .3s}
+@keyframes fi{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.qmeta{display:flex;align-items:center;gap:10px;margin-bottom:20px}
+.qnum{background:var(--p);color:#fff;border-radius:8px;padding:4px 12px;font-size:13px;font-weight:600}
+.qtag{font-size:12px;padding:3px 10px;border-radius:12px;font-weight:500}
+.qtext{font-size:1.1rem;line-height:1.7;margin-bottom:28px;font-weight:500}
+.opts{display:flex;flex-direction:column;gap:12px}
+.opt{display:flex;align-items:flex-start;gap:14px;padding:14px 18px;border:2px solid var(--border);border-radius:12px;cursor:pointer;transition:all .2s;font-size:.95rem;line-height:1.5}
+.opt:hover,.opt.sel{border-color:var(--p);background:var(--pl)}
+.ol{min-width:28px;height:28px;border-radius:50%;background:var(--border);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:var(--muted);transition:all .2s}
+.opt.sel .ol{background:var(--p);color:#fff}
+.scopts{display:flex;gap:8px;flex-wrap:wrap}
+.scbtn{flex:1;min-width:52px;padding:12px 8px;border:2px solid var(--border);border-radius:10px;text-align:center;cursor:pointer;transition:all .2s;font-size:.85rem;color:var(--muted)}
+.scbtn .num{font-size:1.2rem;font-weight:700;display:block;color:var(--text)}
+.scbtn:hover,.scbtn.sel{border-color:var(--p);background:var(--p);color:#fff}
+.scbtn.sel .num{color:#fff}
+.sclbl{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:6px;padding:0 2px}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:32px}
+.btn{padding:12px 28px;border-radius:10px;border:none;font-size:.95rem;font-weight:600;cursor:pointer;transition:all .2s}
+.bto{background:transparent;border:2px solid var(--border);color:var(--muted)}
+.bto:hover{border-color:var(--p);color:var(--p)}
+.btp{background:linear-gradient(135deg,#5b6af0,#8b5cf6);color:#fff;box-shadow:0 4px 14px rgba(91,106,240,.35)}
+.btp:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(91,106,240,.45)}
+.btp:disabled{opacity:.4;cursor:not-allowed;transform:none}
+#rp{display:none}
+.rh{background:linear-gradient(135deg,#5b6af0,#8b5cf6);color:#fff;text-align:center;padding:48px 24px 80px}
+.rh h2{font-size:1.6rem;margin-bottom:8px}
+.lvbadge{display:inline-block;background:rgba(255,255,255,.25);border-radius:24px;padding:6px 20px;font-size:1rem;font-weight:700;margin-top:10px}
+.rc{max-width:720px;margin:-48px auto 40px;padding:0 24px}
+.ri{background:#fff;border-radius:var(--r);padding:32px;box-shadow:0 4px 24px rgba(0,0,0,.08)}
+.srw{display:flex;flex-direction:column;align-items:center;margin-bottom:32px}
+.sr{position:relative;width:140px;height:140px}
+.sr svg{transform:rotate(-90deg)}
+.rbg{fill:none;stroke:var(--border);stroke-width:10}
+.rf{fill:none;stroke:url(#rg);stroke-width:10;stroke-linecap:round;transition:stroke-dashoffset 1s}
+.sc{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center}
+.sc .big{font-size:2rem;font-weight:800;color:var(--p)}
+.sc .sm{font-size:11px;color:var(--muted)}
+.slbl{margin-top:10px;font-size:.9rem;color:var(--muted)}
+.dr{margin-bottom:28px}
+.dr h3{font-size:1rem;font-weight:700;margin-bottom:16px}
+.drow{margin-bottom:16px}
+.drt{display:flex;justify-content:space-between;font-size:.88rem;margin-bottom:6px}
+.drt .dn{font-weight:600}
+.drt .ds{color:var(--muted)}
+.dbb{height:8px;background:var(--border);border-radius:4px;overflow:hidden}
+.dbf{height:100%;border-radius:4px;transition:width 1s}
+.ib{background:var(--pl);border-radius:12px;padding:20px 22px;margin-bottom:24px}
+.ib h3{font-size:.95rem;font-weight:700;margin-bottom:10px;color:var(--p)}
+.ib p{font-size:.9rem;line-height:1.7;color:#4a4a6a}
+.sg h3{font-size:1rem;font-weight:700;margin-bottom:14px}
+.si{display:flex;gap:12px;padding:14px;border-radius:10px;background:var(--bg);margin-bottom:10px;font-size:.88rem;line-height:1.6}
+.sico{font-size:1.2rem;flex-shrink:0}
+.rbtn{display:block;width:100%;margin-top:28px;padding:14px;background:linear-gradient(135deg,#5b6af0,#8b5cf6);color:#fff;border:none;border-radius:12px;font-size:1rem;font-weight:700;cursor:pointer;transition:all .2s}
+.rbtn:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(91,106,240,.4)}
+footer{text-align:center;padding:24px;font-size:12px;color:var(--muted)}
+.ic{max-width:720px;margin:32px auto;padding:0 24px}
+.ii{background:#fff;border-radius:var(--r);padding:36px;box-shadow:0 2px 16px rgba(0,0,0,.06)}
+.ii h2{font-size:1.3rem;font-weight:700;margin-bottom:16px}
+.ii p{font-size:.93rem;line-height:1.8;color:#4a4a6a;margin-bottom:14px}
+.idims{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0 28px}
+.idim{padding:14px 16px;border-radius:12px;font-size:.88rem;line-height:1.5}
+.idim strong{display:block;font-size:.95rem;margin-bottom:4px}
+.sbtn{display:block;width:100%;padding:16px;background:linear-gradient(135deg,#5b6af0,#8b5cf6);color:#fff;border:none;border-radius:12px;font-size:1.05rem;font-weight:700;cursor:pointer;transition:all .2s;box-shadow:0 4px 14px rgba(91,106,240,.35)}
+.sbtn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(91,106,240,.45)}
+@media(max-width:480px){header h1{font-size:1.5rem}.idims{grid-template-columns:1fr}.scbtn{min-width:40px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="badge">基于萨洛维-梅耶能力模型</div>
+  <h1>情绪智力测试</h1>
+  <p>通过 20 道情境题，全面评估你在情绪感知、情绪促进思维、情绪理解与情绪管理四个维度的能力</p>
+</header>
+
+<div id="ip">
+  <div class="ic"><div class="ii">
+    <h2>测试说明</h2>
+    <p>情绪智力（Emotional Intelligence，EI）是指个体感知、理解、运用和管理自身与他人情绪的能力。本测试基于心理学家萨洛维（Salovey）与梅耶（Mayer）提出的四层次能力模型设计，共 <strong>20 道题</strong>，约需 <strong>5-8 分钟</strong>完成。</p>
+    <p>请根据你的真实感受作答，没有对错之分，结果仅供参考。</p>
+    <div class="idims">
+      <div class="idim d1"><strong>🔍 情绪感知</strong>准确识别自身与他人的情绪信号，包括表情、语气、肢体语言</div>
+      <div class="idim d2"><strong>💡 情绪促进思维</strong>利用情绪辅助决策、激发创造力，让情绪为思考服务</div>
+      <div class="idim d3"><strong>🧩 情绪理解</strong>理解情绪的成因、转化规律，区分复杂情绪的细微差别</div>
+      <div class="idim d4"><strong>🎛️ 情绪管理</strong>有意识地调节自身情绪，并在人际互动中影响他人情绪</div>
+    </div>
+    <button class="sbtn" onclick="startTest()">开始测试 →</button>
+  </div></div>
+</div>
+
+<div id="tp" style="display:none">
+  <div class="dim-bar">
+    <div class="dim-pill d1"><span class="dot"></span>情绪感知</div>
+    <div class="dim-pill d2"><span class="dot"></span>情绪促进思维</div>
+    <div class="dim-pill d3"><span class="dot"></span>情绪理解</div>
+    <div class="dim-pill d4"><span class="dot"></span>情绪管理</div>
+  </div>
+  <div class="pw">
+    <div class="pi"><span id="ptxt">第 1 题 / 共 20 题</span><span id="ppct">0%</span></div>
+    <div class="pb"><div class="pf" id="pf" style="width:0%"></div></div>
+  </div>
+  <div class="qc"><div class="qcard" id="qcard"></div></div>
+</div>
+
+<div id="rp">
+  <div class="rh">
+    <p style="opacity:.8;font-size:.9rem;margin-bottom:6px">你的情绪智力测试结果</p>
+    <h2>综合情绪智力</h2>
+    <div class="lvbadge" id="rlv">—</div>
+  </div>
+  <div class="rc"><div class="ri">
+    <div class="srw">
+      <div class="sr">
+        <svg width="140" height="140" viewBox="0 0 140 140">
+          <defs><linearGradient id="rg" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#5b6af0"/><stop offset="100%" style="stop-color:#8b5cf6"/></linearGradient></defs>
+          <circle class="rbg" cx="70" cy="70" r="60"/>
+          <circle class="rf" id="rf" cx="70" cy="70" r="60" stroke-dasharray="377" stroke-dashoffset="377"/>
+        </svg>
+        <div class="sc"><div class="big" id="rscore">0</div><div class="sm">/ 100</div></div>
+      </div>
+      <div class="slbl">综合得分</div>
+    </div>
+    <div class="dr">
+      <h3>四维度得分</h3>
+      <div class="drow"><div class="drt"><span class="dn">🔍 情绪感知</span><span class="ds" id="d1s">—</span></div><div class="dbb"><div class="dbf" id="d1b" style="width:0%;background:#5b6af0"></div></div></div>
+      <div class="drow"><div class="drt"><span class="dn">💡 情绪促进思维</span><span class="ds" id="d2s">—</span></div><div class="dbb"><div class="dbf" id="d2b" style="width:0%;background:#f0a84b"></div></div></div>
+      <div class="drow"><div class="drt"><span class="dn">🧩 情绪理解</span><span class="ds" id="d3s">—</span></div><div class="dbb"><div class="dbf" id="d3b" style="width:0%;background:#4caf7d"></div></div></div>
+      <div class="drow"><div class="drt"><span class="dn">🎛️ 情绪管理</span><span class="ds" id="d4s">—</span></div><div class="dbb"><div class="dbf" id="d4b" style="width:0%;background:#c084fc"></div></div></div>
+    </div>
+    <div class="ib"><h3>结果解读</h3><p id="rinterp">—</p></div>
+    <div class="sg"><h3>提升建议</h3><div id="rsug"></div></div>
+    <button class="rbtn" onclick="restartTest()">重新测试</button>
+  </div></div>
+</div>
+
+<footer>本测试基于 Salovey &amp; Mayer（1990/1997）情绪智力能力模型设计，仅供参考，不构成心理诊断。</footer>
+
+<script>
+var Q=[
+ {id:1,dim:1,type:"c",text:"你正在和一位同事开会，他说「没关系，我理解」，但你注意到他的眉头微微皱起、语速变慢。你会怎么判断？",opts:[{l:"他说没关系就是没关系，不需要过度解读",s:1},{l:"他可能有些不满，但我不确定，先继续推进",s:2},{l:"他的言语和非言语信号不一致，他可能并不完全认同",s:5},{l:"他肯定在生气，我应该立刻道歉",s:2}]},
+ {id:2,dim:1,type:"s",text:"当你看到一个人独自坐在角落，低着头、双臂交叉，你能准确感知到他当下的情绪状态。",sl:["完全不符合","完全符合"]},
+ {id:3,dim:1,type:"c",text:"朋友发来一条消息：「哦，好的。」你们刚刚讨论了一件对他很重要的事。你的第一反应是？",opts:[{l:"他同意了，很好",s:1},{l:"这个回复有点短，他可能有情绪，我想多了解一下",s:5},{l:"他可能在忙，没时间多说",s:3},{l:"他肯定生气了，我做错了什么",s:2}]},
+ {id:4,dim:1,type:"s",text:"在一个群体讨论中，你能同时感知到多个人的情绪变化，并注意到谁感到不舒服或被忽视。",sl:["完全不符合","完全符合"]},
+ {id:5,dim:1,type:"c",text:"你在做一个重要汇报，台下一位领导突然开始低头看手机。你感知到的最可能情绪是？",opts:[{l:"他对我的内容不感兴趣或有些不耐烦",s:4},{l:"他肯定在处理紧急事务，和我无关",s:3},{l:"他在认真记录我说的内容",s:1},{l:"我无法判断，继续汇报就好",s:2}]},
+ {id:6,dim:2,type:"c",text:"你需要写一份创意方案，但思路枯竭。以下哪种做法最能利用情绪来激发创造力？",opts:[{l:"强迫自己坐在桌前继续想，直到有灵感",s:1},{l:"去听一首让自己情绪高涨的音乐，再回来写",s:5},{l:"把任务推迟到明天，等状态好了再说",s:2},{l:"找同事帮忙，自己不擅长创意",s:2}]},
+ {id:7,dim:2,type:"s",text:"我会根据当前的情绪状态，选择最适合的任务类型（比如情绪低落时做细节工作，情绪高涨时做创意工作）。",sl:["完全不符合","完全符合"]},
+ {id:8,dim:2,type:"c",text:"你在做一个需要高度专注的数据分析任务，但今天心情特别好、思维跳跃。你会怎么做？",opts:[{l:"利用这种活跃状态先做头脑风暴，把数据分析留到状态平稳时",s:5},{l:"强行压制好心情，让自己冷静下来做分析",s:2},{l:"直接做分析，好心情不影响工作",s:3},{l:"今天状态不对，干脆休息一天",s:1}]},
+ {id:9,dim:2,type:"s",text:"当我感到轻微焦虑时，我能将这种焦虑转化为对细节的关注，从而提升工作质量。",sl:["完全不符合","完全符合"]},
+ {id:10,dim:2,type:"c",text:"研究表明，适度的积极情绪有助于创造性思维，而适度的负面情绪有助于分析性思维。你在工作中会有意识地利用这一规律吗？",opts:[{l:"会，我会根据任务性质调整自己的情绪状态",s:5},{l:"偶尔会，但不是很系统",s:3},{l:"不会，情绪是自然发生的，无法控制",s:1},{l:"我尽量保持情绪中立，不让情绪影响工作",s:2}]},
+ {id:11,dim:3,type:"c",text:"你的好友在升职后突然变得沉默寡言，有时还会无缘无故发脾气。你认为他最可能的情绪状态是？",opts:[{l:"他很开心，只是不善于表达",s:1},{l:"他可能在经历「升职焦虑」——对新角色的压力和不确定感",s:5},{l:"他对朋友们有意见，在冷战",s:2},{l:"他只是最近比较忙，没什么特别的",s:2}]},
+ {id:12,dim:3,type:"s",text:"我能区分「失望」和「愤怒」的细微差别，并理解它们背后不同的心理需求。",sl:["完全不符合","完全符合"]},
+ {id:13,dim:3,type:"c",text:"一个人同时感到「兴奋」又感到「害怕」，这种复杂情绪最可能出现在什么情境下？",opts:[{l:"日常通勤途中",s:1},{l:"面对一个充满机遇但风险未知的重大决策时",s:5},{l:"完成一项熟悉的日常工作时",s:1},{l:"和老朋友聚餐时",s:2}]},
+ {id:14,dim:3,type:"c",text:"你的同事在会议上提出了一个方案，被领导否定后，他立刻说「好的，我回去改」，但之后一直沉默。他最可能经历的情绪转变是？",opts:[{l:"从自信→接受→平静",s:1},{l:"从期待→受挫→压抑的失落或委屈",s:5},{l:"从紧张→放松→轻松",s:1},{l:"从愤怒→冷静→理性",s:2}]},
+ {id:15,dim:3,type:"s",text:"我能理解为什么同一件事（比如被批评）会让不同的人产生截然不同的情绪反应。",sl:["完全不符合","完全符合"]},
+ {id:16,dim:4,type:"c",text:"你在一次重要谈判中，对方突然提出了一个让你非常不满的条件。你会怎么做？",opts:[{l:"立刻表达不满，直接说这不可接受",s:2},{l:"深呼吸，给自己几秒钟冷静，然后用平和的语气表达立场",s:5},{l:"假装接受，回去再想办法",s:1},{l:"沉默不语，等对方先开口",s:2}]},
+ {id:17,dim:4,type:"s",text:"当团队气氛低落时，我能通过自己的言行（比如分享一个积极的视角或幽默）来改善整体情绪氛围。",sl:["完全不符合","完全符合"]},
+ {id:18,dim:4,type:"c",text:"你连续加班一周，感到极度疲惫和烦躁。以下哪种方式最有助于有效管理这种情绪？",opts:[{l:"忍着，告诉自己这是工作的一部分",s:1},{l:"向朋友大倒苦水，把所有负面情绪都说出来",s:2},{l:"承认自己的疲惫感，安排一段真正的休息，并和上级沟通工作节奏",s:5},{l:"用刷手机、吃零食来转移注意力",s:2}]},
+ {id:19,dim:4,type:"c",text:"你的下属因为犯了一个错误而非常自责，情绪很低落。你会怎么处理？",opts:[{l:"告诉他不要想太多，继续工作就好",s:2},{l:"先认可他的情绪（「我理解你现在很难受」），再一起分析原因和改进方案",s:5},{l:"严肃指出错误的影响，让他意识到问题的严重性",s:2},{l:"不干涉，让他自己调整",s:1}]},
+ {id:20,dim:4,type:"s",text:"即使在压力很大的情况下，我也能保持情绪稳定，不会轻易将负面情绪发泄到他人身上。",sl:["完全不符合","完全符合"]}
+];
+
+var cur=0,ans=new Array(Q.length).fill(null);
+var DC={1:"d1",2:"d2",3:"d3",4:"d4"};
+var DN={1:"情绪感知",2:"情绪促进思维",3:"情绪理解",4:"情绪管理"};
+
+function startTest(){document.getElementById("ip").style.display="none";document.getElementById("tp").style.display="block";render();}
+
+function render(){
+  var q=Q[cur];
+  var pct=Math.round((cur/Q.length)*100);
+  document.getElementById("ptxt").textContent="第 "+(cur+1)+" 题 / 共 "+Q.length+" 题";
+  document.getElementById("ppct").textContent=pct+"%";
+  document.getElementById("pf").style.width=pct+"%";
+  var h='<div class="qmeta"><span class="qnum">Q'+(cur+1)+'</span><span class="qtag '+DC[q.dim]+'">'+DN[q.dim]+'</span></div>';
+  h+='<div class="qtext">'+q.text+'</div>';
+  if(q.type==="c"){
+    h+='<div class="opts">';
+    ["A","B","C","D"].forEach(function(l,i){
+      var s=ans[cur]===i?" sel":"";
+      h+='<div class="opt'+s+'" onclick="selC('+i+')"><span class="ol">'+l+'</span><span>'+q.opts[i].l+'</span></div>';
+    });
+    h+='</div>';
+  } else {
+    h+='<div class="scopts">';
+    ["非常不符合","不太符合","一般","比较符合","非常符合"].forEach(function(lb,i){
+      var v=i+1,s=ans[cur]===v?" sel":"";
+      h+='<div class="scbtn'+s+'" onclick="selS('+v+')"><span class="num">'+v+'</span>'+lb+'</div>';
+    });
+    h+='</div><div class="sclbl"><span>'+q.sl[0]+'</span><span>'+q.sl[1]+'</span></div>';
+  }
+  var dis=ans[cur]===null?" disabled":"";
+  var last=cur===Q.length-1;
+  h+='<div class="nav"><button class="btn bto" onclick="prev()" '+(cur===0?"disabled":"")+'>← 上一题</button>';
+  h+='<button class="btn btp" onclick="next()"'+dis+'>'+(last?"查看结果 →":"下一题 →")+'</button></div>';
+  document.getElementById("qcard").innerHTML=h;
+}
+
+function selC(i){ans[cur]=i;render();}
+function selS(v){ans[cur]=v;render();}
+function prev(){if(cur>0){cur--;render();}}
+function next(){
+  if(ans[cur]===null)return;
+  if(cur<Q.length-1){cur++;render();}else showResult();
+}
+
+function showResult(){
+  document.getElementById("tp").style.display="none";
+  document.getElementById("rp").style.display="block";
+  var dr={1:0,2:0,3:0,4:0},dm={1:0,2:0,3:0,4:0};
+  Q.forEach(function(q,i){
+    var a=ans[i];if(a===null)return;
+    var sc=q.type==="c"?q.opts[a].s:a;
+    dr[q.dim]+=sc;dm[q.dim]+=5;
+  });
+  var dp={};for(var d=1;d<=4;d++)dp[d]=Math.round((dr[d]/dm[d])*100);
+  var tot=Math.round((dp[1]+dp[2]+dp[3]+dp[4])/4);
+  document.getElementById("rscore").textContent=tot;
+  setTimeout(function(){document.getElementById("rf").style.strokeDashoffset=377*(1-tot/100);},100);
+  var lv,it;
+  if(tot>=85){lv="卓越型 EQ";it="你的情绪智力处于非常高的水平。你能精准感知他人情绪、灵活运用情绪辅助思考、深刻理解情绪规律，并能有效管理自身与他人的情绪。这种能力在职场领导力、人际关系和心理健康方面都具有显著优势。";}
+  else if(tot>=70){lv="成熟型 EQ";it="你的情绪智力处于良好水平，在大多数情境下能够有效感知和管理情绪。你对情绪有较好的理解，能在人际互动中保持较高的敏感度。仍有一些维度可以进一步提升，以达到更高的情绪智力水平。";}
+  else if(tot>=55){lv="发展型 EQ";it="你的情绪智力处于中等水平，具备基本的情绪感知和管理能力，但在某些维度上还有较大的提升空间。通过有意识的练习和学习，你的情绪智力可以得到显著提升。";}
+  else{lv="成长型 EQ";it="你的情绪智力目前处于较低水平，这并不意味着你无法提升——情绪智力是可以通过学习和练习来发展的。建议从情绪感知开始，逐步培养对自身和他人情绪的觉察能力。";}
+  document.getElementById("rlv").textContent=lv;
+  document.getElementById("rinterp").textContent=it;
+  var di={1:"d1",2:"d2",3:"d3",4:"d4"};
+  for(var d=1;d<=4;d++){
+    document.getElementById(di[d]+"s").textContent=dp[d]+" 分";
+    (function(x){setTimeout(function(){document.getElementById(di[x]+"b").style.width=dp[x]+"%";},200);})(d);
+  }
+  var sorted=[1,2,3,4].sort(function(a,b){return dp[a]-dp[b];});
+  var sm={
+    1:{i:"🔍",t:"提升情绪感知：练习在日常对话中关注对方的非言语信号（表情、语气、肢体语言），尝试在每次重要对话后复盘对方的情绪状态。"},
+    2:{i:"💡",t:"提升情绪促进思维：尝试记录自己在不同情绪状态下的工作效率，有意识地将不同类型的任务与最适合的情绪状态匹配。"},
+    3:{i:"🧩",t:"提升情绪理解：阅读情绪心理学相关书籍（如《情绪》《情绪智力》），练习区分相近情绪的细微差别，理解情绪背后的心理需求。"},
+    4:{i:"🎛️",t:"提升情绪管理：学习正念冥想或认知重评技术，在高压情境下练习「停顿-觉察-回应」的三步法，而非直接反应。"}
+  };
+  var sh="";
+  sorted.slice(0,2).forEach(function(d){sh+='<div class="si"><span class="sico">'+sm[d].i+'</span><span>'+sm[d].t+'</span></div>';});
+  sh+='<div class="si"><span class="sico">📚</span><span>推荐阅读：丹尼尔·戈尔曼《情绪智力》、萨洛维与梅耶的学术论文，以及 TEIQue 特质情绪智力问卷，进一步了解自己的情绪特质。</span></div>';
+  document.getElementById("rsug").innerHTML=sh;
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function restartTest(){
+  cur=0;ans=new Array(Q.length).fill(null);
+  document.getElementById("rp").style.display="none";
+  document.getElementById("tp").style.display="block";
+  render();window.scrollTo({top:0,behavior:"smooth"});
+}
+</script>
+</body>
+</html>
